@@ -266,6 +266,21 @@ UAT_PATH=$(printf '%s\n' "$INIT" | jq -r '.uat_path // empty')
 CONTEXT_PATH=$(printf '%s\n' "$INIT" | jq -r '.context_path // empty')
 ```
 
+## 7.5. Verify Nyquist Artifacts
+
+Skip if `nyquist_validation_enabled` is false.
+
+```bash
+VALIDATION_EXISTS=$(ls "${PHASE_DIR}"/*-VALIDATION.md 2>/dev/null | head -1)
+```
+
+If missing and Nyquist enabled — ask user:
+1. Re-run: `/gsd:plan-phase {PHASE} --research`
+2. Disable Nyquist in config
+3. Continue anyway (plans fail Dimension 8)
+
+Proceed to Step 8 only if user selects 2 or 3.
+
 ## 8. Spawn gsd-planner Agent
 
 Display banner:
@@ -322,11 +337,11 @@ Every task MUST include these fields — they are NOT optional:
    - Every criterion must be checkable with grep, file read, test command, or CLI output
    - NEVER use subjective language ("looks correct", "properly configured", "consistent with")
    - ALWAYS include exact strings, patterns, values, or command outputs that must be present
-   - Examples by domain:
-     - Backend: `router.py contains @app.route("/api/v2/users")` / `pytest test_auth.py exits 0`
-     - Frontend: `button.tsx base class contains "rounded-lg"` / `Nav has 6 <Link> elements`
-     - Config: `.env.example contains DATABASE_URL=` / `docker-compose.yml has healthcheck for postgres`
-     - Schema: `migration contains CREATE INDEX idx_users_email` / `model.py has field email: str`
+   - Examples:
+     - Code: `auth.py contains def verify_token(` / `test_auth.py exits 0`
+     - Config: `.env.example contains DATABASE_URL=` / `Dockerfile contains HEALTHCHECK`
+     - Docs: `README.md contains '## Installation'` / `API.md lists all endpoints`
+     - Infra: `deploy.yml has rollback step` / `docker-compose.yml has healthcheck for db`
 
 3. **`<action>`** — Must include CONCRETE values, not references. Rules:
    - NEVER say "align X with Y", "match X to Y", "update to be consistent" without specifying the exact target state

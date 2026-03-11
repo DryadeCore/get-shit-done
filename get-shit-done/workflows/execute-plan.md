@@ -230,13 +230,13 @@ See `~/.claude/get-shit-done/references/tdd.md` for structure.
 <precommit_failure_handling>
 ## Pre-commit Hook Failure Handling
 
-Your commits trigger pre-commit hooks (ruff, eslint, mypy, gitleaks, pricing-sync). Auto-fix hooks (ruff, eslint) handle themselves transparently — files get fixed and re-staged automatically.
+Your commits may trigger pre-commit hooks. Auto-fix hooks handle themselves transparently — files get fixed and re-staged automatically.
 
-If a commit is BLOCKED by mypy, gitleaks, or pricing-sync:
+If a commit is BLOCKED by a hook:
 
 1. The `git commit` command fails with hook error output
 2. Read the error — it tells you exactly which hook and what failed
-3. Fix the code (type error, secret leak, config drift)
+3. Fix the issue (type error, lint violation, secret leak, etc.)
 4. `git add` the fixed files
 5. Retry the commit
 6. Do NOT use `--no-verify`

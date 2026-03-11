@@ -64,12 +64,11 @@ Output: [What artifacts will be created]
   <name>Task 1: [Action-oriented name]</name>
   <files>path/to/file.ext, another/file.ext</files>
   <read_first>path/to/reference.ext, path/to/source-of-truth.ext</read_first>
-  <action>[Specific implementation - what to do, how to do it, what to avoid and WHY. Include CONCRETE values: exact CSS classes, exact function signatures, exact config values. Never say "align X with Y" without specifying what the aligned result looks like.]</action>
+  <action>[Specific implementation - what to do, how to do it, what to avoid and WHY. Include CONCRETE values: exact identifiers, parameters, expected outputs, file paths, command arguments. Never say "align X with Y" without specifying the exact target state.]</action>
   <verify>[Command or check to prove it worked]</verify>
   <acceptance_criteria>
     - [Grep-verifiable condition: "file.ext contains 'exact string'"]
-    - [Measurable condition: "button.tsx base class uses rounded-lg, NOT rounded-full"]
-    - [Structural condition: "PublicTopNav has 6 nav links matching Nav.svelte"]
+    - [Measurable condition: "output.ext uses 'expected-value', NOT 'wrong-value'"]
   </acceptance_criteria>
   <done>[Measurable acceptance criteria]</done>
 </task>
@@ -87,7 +86,6 @@ Output: [What artifacts will be created]
 </task>
 
 <!-- For checkpoint task examples and patterns, see @~/.claude/get-shit-done/references/checkpoints.md -->
-<!-- Key rule: Claude starts dev server BEFORE human-verify checkpoints. User only visits URLs. -->
 
 <task type="checkpoint:decision" gate="blocking">
   <decision>[What needs deciding]</decision>
